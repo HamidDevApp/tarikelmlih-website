@@ -540,6 +540,52 @@ header, main, footer, section { overflow-x: clip; }
 }
 .geo-summary-box h2 { font-size: 1.45rem; color: var(--navy); margin-bottom: 12px; }
 .geo-summary-box p { color: var(--text-primary); line-height: 1.8; font-size: 1.02rem; }
+.geo-callout {
+  background: linear-gradient(135deg, rgba(10, 22, 40, 0.04) 0%, rgba(212, 168, 67, 0.08) 100%);
+  border-left: 4px solid var(--emerald);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.video-embed-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--navy);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 28px;
+}
+.video-embed-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.key-takeaways {
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-top: 20px;
+}
+.key-takeaways h3 { margin-top: 0 !important; color: var(--navy); }
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+.article-meta span { display: inline-flex; align-items: center; gap: 7px; }
+.article-meta i { color: var(--gold-light); }
+.nav-link.active, .nav-dropdown a.active { font-weight: 600; }
 
 /* ========== 4. EXPERTISES ========== */
 .expertise { position: relative; overflow: hidden; }
