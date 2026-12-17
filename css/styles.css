@@ -35,13 +35,14 @@
 
 /* ========== RESET ========== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
+html { scroll-behavior: smooth; font-size: 16px; overflow-x: clip; max-width: 100%; }
 body {
   font-family: var(--font-body);
   color: var(--text-primary);
   background: var(--off-white);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, h4, h5, h6 {
@@ -61,6 +62,7 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
 
 /* ========== LAYOUT ========== */
 .container { max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+header, main, footer, section { overflow-x: clip; }
 .section { padding: 92px 0; }
 .section-sm { padding: 64px 0; }
 .section-dark { background: var(--navy); color: var(--white); }
@@ -120,6 +122,8 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
   transition: all var(--transition);
   border: 2px solid transparent;
   cursor: pointer;
+  white-space: normal;
+  text-align: center;
 }
 .btn-lg { padding: 15px 32px; font-size: 1rem; }
 .btn-primary { background: var(--emerald); color: var(--white); border-color: var(--emerald); }
@@ -154,22 +158,20 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
   left: 0;
   width: 100%;
   z-index: 1000;
-  transition: all var(--transition);
-  background: rgba(255, 255, 255, 0.96);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
 }
 .navbar.transparent {
-  background: rgba(10, 22, 40, 0.35);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background: rgba(10, 22, 40, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 .navbar.scrolled {
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: #FFFFFF;
   box-shadow: var(--shadow-sm);
   border-bottom: 1px solid var(--border);
 }
@@ -182,6 +184,7 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
   letter-spacing: 1.5px;
   color: var(--navy);
   text-transform: uppercase;
+  transition: none;
 }
 .logo-dot { font-size: 1.45rem; font-weight: 900; color: var(--gold); line-height: 1; }
 .logo-surname {
@@ -189,8 +192,9 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: 1.5px;
-  color: var(--navy-light);
+  color: var(--navy);
   text-transform: uppercase;
+  transition: none;
 }
 .navbar.transparent .logo-name,
 .navbar.transparent .logo-surname { color: var(--white); }
@@ -472,10 +476,11 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
 .about-image-accent { position: absolute; bottom: -8px; right: -8px; width: 55%; height: 55%; border: 3px solid var(--gold); border-radius: 20px; z-index: -1; }
 .experience-badge {
   position: absolute;
-  bottom: -20px;
-  right: -20px;
-  width: 120px;
-  height: 120px;
+  bottom: -16px;
+  right: -16px;
+  width: 128px;
+  height: 128px;
+  padding: 12px;
   background: linear-gradient(135deg, var(--navy), var(--navy-light));
   border-radius: 50%;
   display: flex;
@@ -487,9 +492,9 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
   border: 4px solid var(--gold);
   z-index: 3;
 }
-.exp-number { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; line-height: 1; color: var(--gold-light); }
+.exp-number { font-family: var(--font-heading); font-size: 1.95rem; font-weight: 800; line-height: 1; color: var(--gold-light); }
 .exp-number small { font-size: 1rem; }
-.exp-text { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 1px; text-align: center; line-height: 1.2; margin-top: 2px; }
+.exp-text { font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.6px; text-align: center; line-height: 1.25; margin-top: 4px; max-width: 92px; }
 .about-lead { font-size: 1.12rem; color: var(--text-primary); margin-bottom: 16px; line-height: 1.75; }
 .about-text { color: var(--text-secondary); margin-bottom: 26px; line-height: 1.8; }
 .about-highlights { display: flex; flex-direction: column; gap: 18px; margin-bottom: 26px; }
@@ -818,6 +823,7 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
   pointer-events: none;
 }
 .booking-container { display: grid; grid-template-columns: 1fr 1.6fr; gap: 50px; align-items: flex-start; position: relative; z-index: 1; }
+.booking-container > *, .contact-grid > *, .about-grid > *, .services-showcase > *, .media-grid > *, .content-grid > *, .page-hero-grid > *, .footer-grid > * { min-width: 0; max-width: 100%; }
 .booking-info-title { font-size: 1.5rem; margin-bottom: 24px; color: var(--white); }
 .booking-benefits { margin-bottom: 32px; }
 .booking-benefits li { display: flex; align-items: center; gap: 14px; margin-bottom: 15px; color: rgba(255, 255, 255, 0.92); font-size: 0.95rem; }
@@ -846,7 +852,7 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
 .step-label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
 .step-indicator.active .step-label { color: var(--navy); }
 .step-indicator.completed .step-label { color: var(--emerald-dark); }
-.step-line { width: 80px; height: 2px; background: var(--border); margin: 0 12px 26px; transition: background var(--transition); }
+.step-line { flex: 1; max-width: 80px; min-width: 24px; height: 2px; background: var(--border); margin: 0 10px 26px; transition: background var(--transition); }
 .step-line.completed { background: var(--emerald); }
 .step-title { font-size: 1.2rem; margin-bottom: 22px; color: var(--text-primary); }
 .booking-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 26px; }
@@ -1025,7 +1031,7 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
 .footer-contact-list i { color: var(--gold-light); margin-top: 4px; width: 16px; }
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 24px 0;
+  padding: 24px 68px 24px 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1109,21 +1115,28 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
   .nav-menu {
     position: fixed;
     top: 0;
-    right: -100%;
+    right: 0;
     width: 84%;
-    max-width: 360px;
+    max-width: 340px;
     height: 100vh;
     background: var(--white);
     flex-direction: column;
     align-items: stretch;
-    padding: 96px 28px 40px;
+    padding: 96px 24px 40px;
     box-shadow: -10px 0 40px rgba(0, 0, 0, 0.18);
-    transition: right 0.35s ease;
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.35s ease, visibility 0.35s ease;
     z-index: 999;
     gap: 4px;
     overflow-y: auto;
   }
-  .nav-menu.active { right: 0; }
+  .nav-menu.active {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
   .nav-menu .nav-link { color: var(--text-primary) !important; font-size: 1.02rem; padding: 12px 0; border-bottom: 1px solid var(--border); width: 100%; justify-content: space-between; }
   .nav-menu .nav-link::after { display: none; }
   .nav-dropdown {
@@ -1143,6 +1156,7 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
 }
 
 @media (max-width: 768px) {
+  .container { padding: 0 18px; }
   .section { padding: 62px 0; }
   .hero { padding: 108px 0 54px; min-height: auto; }
   .hero-title { font-size: 2.15rem; }
@@ -1153,23 +1167,30 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
   .stat-item:not(:last-child)::after { width: 60%; height: 1px; bottom: 0; top: auto; right: 20%; }
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
   .about-image-container img { height: 390px; }
+  .about-image-accent { right: 0; bottom: -6px; }
+  .experience-badge { right: 12px; bottom: 12px; width: 104px; height: 104px; padding: 8px; }
+  .exp-number { font-size: 1.55rem; }
+  .exp-text { font-size: 0.52rem; max-width: 78px; }
   .services-cards { grid-template-columns: 1fr; }
   .media-grid { grid-template-columns: 1fr; }
   .media-gallery { grid-template-columns: 1fr 1fr; }
   .gallery-card-main { grid-row: auto; }
   .gallery-card-main img { min-height: 240px; }
   .contact-grid { grid-template-columns: 1fr; }
+  .contact-form { padding: 24px 18px; }
+  .contact-info-card:hover { transform: none; }
   .booking-options { grid-template-columns: 1fr; }
   .time-slots { grid-template-columns: repeat(3, 1fr); }
   .form-row, .program-grid { grid-template-columns: 1fr; }
-  .booking-form-wrapper { padding: 26px; }
+  .booking-form-wrapper { padding: 24px 18px; }
   .section-title, .page-hero-title { font-size: 2rem; }
   .footer-grid { grid-template-columns: 1fr; text-align: center; }
   .footer-desc { max-width: none; }
   .footer-social { justify-content: center; }
   .footer-links h3::after { left: 50%; transform: translateX(-50%); }
   .footer-contact-list li { justify-content: center; }
-  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; padding: 24px 0 72px; }
+  .back-to-top { bottom: 14px; right: 14px; width: 38px; height: 38px; font-size: 0.9rem; }
   .episode-grid { grid-template-columns: 1fr; }
   .cta-banner { padding: 32px 24px; }
 }
@@ -1177,9 +1198,10 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
 @media (max-width: 480px) {
   .hero-title { font-size: 1.85rem; }
   .expertise-grid { grid-template-columns: 1fr; }
-  .calendar-day { padding: 10px 5px; font-size: 0.82rem; }
+  .calendar-day { padding: 9px 4px; font-size: 0.8rem; }
   .step-label { display: none; }
   .time-slots { grid-template-columns: repeat(2, 1fr); }
-  .booking-form-wrapper { padding: 20px; }
+  .booking-form-wrapper, .contact-form, .prose-card { padding: 20px 16px; }
+  .contact-info-card { padding: 14px; }
   .media-gallery { grid-template-columns: 1fr; }
 }
