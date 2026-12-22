@@ -11,7 +11,40 @@
         }
       ],
       "destination": "https://www.tarikelmlih.com/$1",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "tarik-brown.vercel.app"
+        }
+      ],
+      "destination": "https://www.tarikelmlih.com/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "tarik-talior.vercel.app"
+        }
+      ],
+      "destination": "https://www.tarikelmlih.com/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "tarik-git-main-talior.vercel.app"
+        }
+      ],
+      "destination": "https://www.tarikelmlih.com/$1",
+      "statusCode": 301
     }
   ],
   "headers": [
